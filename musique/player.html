@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Lecteur Musique — WSN</title>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<style>
+:root{--noir:#0a0a0d;--gris-acier:#3a3f47;--rouge:#a01818;--vert-radar:#39ff7a;--bg:var(--noir);--fg:#e9ecef;--panel:#15161b}
+html[data-theme="light"]{--bg:#f2efe9;--fg:#16181c;--panel:#fffaf0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:'Pinyon Script',cursive;min-height:100vh}
+body{background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(57,255,122,.04) 23px 24px)}
+.head{padding:16px;text-align:center;border-bottom:1px solid var(--gris-acier)}
+.head h1{margin:0;color:var(--vert-radar);font-size:1.8rem;letter-spacing:.06em}
+.head small{color:#888}
+.now{padding:18px;background:var(--panel);margin:14px;border-left:3px solid var(--rouge);border-right:3px solid var(--vert-radar);border-radius:4px}
+.now .title{font-size:1.3rem;color:var(--vert-radar);margin-bottom:8px;min-height:1.6em}
+audio{width:100%;margin-top:8px;filter:hue-rotate(120deg)}
+.list{list-style:none;padding:0;margin:0 14px 14px}
+.list li{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--panel);border:1px solid var(--gris-acier);margin-bottom:6px;cursor:pointer;border-radius:3px;transition:all .25s}
+.list li:hover{border-color:var(--vert-radar);color:var(--vert-radar)}
+.list li.active{border-color:var(--rouge);background:rgba(160,24,24,.15);color:#fff}
+.list .sz{font-size:.8rem;color:#888;font-family:monospace}
+.controls{display:flex;gap:8px;justify-content:center;padding:10px}
+.controls button{font-family:inherit;cursor:pointer;border:1px solid var(--gris-acier);background:var(--panel);color:var(--fg);padding:8px 16px;border-radius:3px;transition:all .25s}
+.controls button:hover{border-color:var(--vert-radar);color:var(--vert-radar)}
+.theme-toggle{position:absolute;top:10px;right:12px;background:var(--panel);border:1px solid var(--gris-acier);color:var(--fg);padding:6px 12px;cursor:pointer;font-family:inherit;border-radius:3px}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="btnTheme">☀</button>
+<div class="head">
+  <h1>♫ Lecteur Musique</h1>
+  <small>Fenêtre persistante — Navigation libre</small>
+</div>
+<div class="now">
+  <div class="title" id="nowPlaying">— Sélectionnez une piste —</div>
+  <audio id="audio" controls preload="metadata"></audio>
+</div>
+<div class="controls">
+  <button id="prev">◀ Précédent</button>
+  <button id="next">Suivant ▶</button>
+  <button id="loop">⟲ Boucle</button>
+</div>
+<ul class="list" id="list"></ul>
+<script>
+const TRACKS = [
+{n:"Musique (1).mp3",s:757387},{n:"Musique (2).mp3",s:8839903},{n:"Musique (3).mp3",s:8071903},
+{n:"Musique (4).mp3",s:4505395},{n:"Musique (5).mp3",s:11284941},{n:"Musique (6).mp3",s:2293489},
+{n:"Musique (7).mp3",s:15317458}
+];
+function fmtSz(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' Ko';return (b/1048576).toFixed(2)+' Mo';}
+const ul=document.getElementById('list'), au=document.getElementById('audio'), np=document.getElementById('nowPlaying');
+let cur=-1, looping=false;
+TRACKS.forEach((t,i)=>{
+  const li=document.createElement('li');
+  li.innerHTML='<span>'+(i+1)+'. '+t.n+'</span><span class="sz">'+fmtSz(t.s)+'</span>';
+  li.addEventListener('click',()=>play(i));
+  ul.appendChild(li);
+});
+function play(i){
+  cur=i;
+  au.src=encodeURIComponent(TRACKS[i].n);
+  au.play();
+  np.textContent='▶ '+TRACKS[i].n;
+  [...ul.children].forEach((l,k)=>l.classList.toggle('active',k===i));
+}
+au.addEventListener('ended',()=>{
+  if(looping){au.currentTime=0;au.play();return;}
+  if(cur<TRACKS.length-1)play(cur+1);
+});
+document.getElementById('prev').addEventListener('click',()=>{if(cur>0)play(cur-1);});
+document.getElementById('next').addEventListener('click',()=>{if(cur<TRACKS.length-1)play(cur+1);});
+document.getElementById('loop').addEventListener('click',e=>{looping=!looping;e.target.style.color=looping?'#39ff7a':'';});
+const tBtn=document.getElementById('btnTheme');
+const t=localStorage.getItem('wsn_theme')||'dark';
+document.documentElement.setAttribute('data-theme',t);
+tBtn.textContent=t==='dark'?'☀':'☾';
+tBtn.addEventListener('click',()=>{
+  const c=document.documentElement.getAttribute('data-theme');
+  const n=c==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  localStorage.setItem('wsn_theme',n);
+  tBtn.textContent=n==='dark'?'☀':'☾';
+});
+</script>
+</body>
+</html>

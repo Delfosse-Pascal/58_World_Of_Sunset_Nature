@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Of Sunset Nature — Accueil</title>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<style>
+:root{
+  --noir:#0a0a0d; --gris-acier:#3a3f47; --gris-clair:#c8ccd2;
+  --rouge:#a01818; --vert-radar:#39ff7a;
+  --bg:var(--noir); --fg:#e9ecef; --panel:#15161b; --accent:var(--rouge); --radar:var(--vert-radar);
+  --font-actuel:'Pinyon Script', cursive;
+}
+html[data-theme="light"]{
+  --bg:#f2efe9; --fg:#16181c; --panel:#fffaf0; --gris-acier:#5a6068; --gris-clair:#2a2d33;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font-actuel);transition:background .4s,color .4s}
+body{
+  min-height:100vh;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(57,255,122,.06) 0 1px, transparent 2px),
+    radial-gradient(circle at 78% 62%, rgba(160,24,24,.07) 0 1px, transparent 2px),
+    linear-gradient(135deg, transparent 49.5%, rgba(255,255,255,.025) 50%, transparent 50.5%);
+  background-size: 60px 60px, 90px 90px, 24px 24px;
+}
+.social-menu{display:flex;justify-content:center;padding:14px 0 4px;background:rgba(0,0,0,.35);border-bottom:1px solid var(--gris-acier)}
+.social-menu ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:center}
+.social-menu a{color:var(--vert-radar);text-decoration:none;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--gris-acier);padding:6px 14px;border-radius:2px;background:rgba(0,0,0,.3);transition:all .25s}
+.social-menu a:hover{color:#fff;background:var(--rouge);border-color:var(--rouge)}
+header{display:flex;justify-content:center;padding:6px 0}
+.toolbar{display:flex;flex-wrap:nowrap;gap:10px;justify-content:center;align-items:center;padding:10px 16px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25));border-bottom:1px solid var(--gris-acier);position:sticky;top:0;z-index:50;overflow-x:auto}
+.tb-btn{font-family:inherit;cursor:pointer;border:1px solid var(--gris-acier);background:var(--panel);color:var(--fg);padding:8px 16px;border-radius:3px;font-size:.95rem;letter-spacing:.05em;transition:all .25s;white-space:nowrap}
+.tb-btn:hover{border-color:var(--vert-radar);color:var(--vert-radar);box-shadow:0 0 8px rgba(57,255,122,.4)}
+.tb-music{background:linear-gradient(90deg,#a01818,#d97700,#d9c000,#39a050,#1e7fb0,#6020a0,#a01890);color:#fff;font-weight:bold;border:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tb-music:hover{filter:brightness(1.2);box-shadow:0 0 14px rgba(255,255,255,.4)}
+.intro{max-width:920px;margin:30px auto;padding:24px 28px;background:var(--panel);border-left:3px solid var(--rouge);border-right:3px solid var(--vert-radar);border-radius:4px;box-shadow:0 4px 22px rgba(0,0,0,.5)}
+.intro h1{margin:0 0 12px;font-size:2.4rem;color:var(--vert-radar);text-shadow:0 0 12px rgba(57,255,122,.3);letter-spacing:.04em}
+.intro p{margin:8px 0;line-height:1.55;font-size:1.05rem}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:30px 36px;max-width:1200px;margin:0 auto}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px;background:var(--panel);border:1px solid var(--gris-acier);color:var(--fg);text-decoration:none;text-align:center;min-height:180px;position:relative;overflow:hidden;transition:all .35s;font-size:1.1rem}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%, rgba(160,24,24,.35), transparent 60%);opacity:0;transition:opacity .4s}
+.tile:hover::before{opacity:1}
+.tile:hover{transform:translateY(-4px);border-color:var(--vert-radar);box-shadow:0 8px 28px rgba(57,255,122,.25)}
+.tile .ico{font-size:2.4rem;margin-bottom:12px;color:var(--vert-radar)}
+.tile span{position:relative;z-index:1}
+.t-round{border-radius:50%}
+.t-square{border-radius:4px}
+.t-rect{border-radius:4px;grid-column:span 2}
+.t-diamond{transform:rotate(45deg);width:200px;height:200px;align-self:center;justify-self:center}
+.t-diamond>*{transform:rotate(-45deg)}
+.t-trapeze{clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+footer{text-align:center;padding:28px 16px;color:var(--gris-clair);font-size:.85rem;border-top:1px solid var(--gris-acier);margin-top:40px;background:rgba(0,0,0,.3)}
+.scan{position:fixed;pointer-events:none;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(57,255,122,.5),transparent);top:0;animation:scan 8s linear infinite;z-index:5;opacity:.5}
+@keyframes scan{0%{top:0}100%{top:100vh}}
+@media(max-width:640px){.t-rect{grid-column:span 1}.t-diamond{width:160px;height:160px}}
+</style>
+</head>
+<body>
+<div class="scan"></div>
+<nav class="social-menu">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+  </ul>
+</nav>
+<header></header>
+
+<div class="toolbar" role="toolbar" aria-label="Barre d'outils">
+  <button class="tb-btn tb-music" id="btnMusique" type="button">♪ Musique</button>
+  <button class="tb-btn" id="btnPolice" type="button">Police</button>
+  <button class="tb-btn" id="btnAccueil" type="button">⌂ Accueil</button>
+  <button class="tb-btn" id="btnTheme" type="button">☾ Mode</button>
+</div>
+
+<section class="intro">
+  <h1>World Of Sunset Nature</h1>
+  <p><strong>Dossier confidentiel #58</strong> — Collection visuelle dédiée aux couchers de soleil et paysages naturels. Cinquante-quatre clichés haute définition, sept pistes musicales d'ambiance.</p>
+  <p>Architecture en grille radar. Navigation hors-ligne. Activez la musique d'accompagnement via le bouton multicolore. Basculez entre clair et sombre selon préférence.</p>
+</section>
+
+<nav class="hub" aria-label="Sections du dossier">
+  <a class="tile t-square" href="images/index.html"><span class="ico">▣</span><span>Images<br><small>Galerie haute définition</small></span></a>
+  <a class="tile t-round" href="thumbnails/index.html"><span class="ico">◉</span><span>Miniatures<br><small>Aperçu rapide</small></span></a>
+  <a class="tile t-rect" href="musique/index.html"><span class="ico">♫</span><span>Musique<br><small>7 pistes d'ambiance</small></span></a>
+  <a class="tile t-trapeze" href="images/58_World_Of_Sunset_Nature/index.html"><span class="ico">⬡</span><span>Galerie directe<br><small>54 clichés</small></span></a>
+  <a class="tile t-square" href="thumbnails/58_World_Of_Sunset_Nature/index.html"><span class="ico">▦</span><span>Mosaïque<br><small>54 miniatures</small></span></a>
+</nav>
+
+<footer>
+  Site statique local — World Of Sunset Nature — Aucune connexion Internet requise.
+</footer>
+
+<script>
+(function(){
+  const FONTS = [
+    {n:'Calligraphique', v:"'Pinyon Script', 'Snell Roundhand', cursive"},
+    {n:'Serif', v:"'Cormorant Garamond', 'Garamond', serif"},
+    {n:'Sans-serif', v:"'Inter', 'Segoe UI', sans-serif"},
+    {n:'Monospace', v:"'JetBrains Mono', 'Consolas', monospace"},
+    {n:'Display', v:"'Cinzel', 'Trajan Pro', serif"}
+  ];
+  let fi = +(localStorage.getItem('wsn_font')||0);
+  function applyFont(){document.documentElement.style.setProperty('--font-actuel',FONTS[fi].v);document.getElementById('btnPolice').textContent='Police: '+FONTS[fi].n;}
+  applyFont();
+  document.getElementById('btnPolice').addEventListener('click',()=>{fi=(fi+1)%FONTS.length;localStorage.setItem('wsn_font',fi);applyFont();});
+
+  const t = localStorage.getItem('wsn_theme')||'dark';
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('btnTheme').textContent = t==='dark'?'☀ Clair':'☾ Sombre';
+  document.getElementById('btnTheme').addEventListener('click',()=>{
+    const cur=document.documentElement.getAttribute('data-theme');
+    const nv=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',nv);
+    localStorage.setItem('wsn_theme',nv);
+    document.getElementById('btnTheme').textContent = nv==='dark'?'☀ Clair':'☾ Sombre';
+  });
+
+  document.getElementById('btnAccueil').addEventListener('click',()=>{location.href='index.html';});
+
+  let musWin=null;
+  document.getElementById('btnMusique').addEventListener('click',()=>{
+    if(musWin && !musWin.closed){musWin.focus();return;}
+    musWin = window.open('musique/player.html','wsnPlayer','width=520,height=620,resizable=yes,scrollbars=yes');
+  });
+})();
+</script>
+</body>
+</html>
